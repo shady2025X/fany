@@ -1,0 +1,12 @@
+{
+  "name": "toop-nova-db",
+  "version": "1.0.0",
+  "description": "DB setup for Nova store (sample)",
+  "main": "scripts/setup_db.js",
+  "scripts": {
+    "setup-db": "node scripts/setup_db.js"
+  },
+  "dependencies": {
+    "mysql2": "^3.3.0"
+  }
+}

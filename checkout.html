@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الدفع - متجر نوفا</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>body{font-family:'Tajawal',sans-serif}</style>
+</head>
+<body class="bg-gray-50">
+  <header class="bg-white shadow-sm sticky top-0 z-40">
+    <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2"><div class="w-10 h-10 bg-amber-500 rounded-xl flex items-center justify-center">🛍️</div><span class="font-extrabold text-lg">متجر نوفا</span></a>
+      <a href="cart.html" class="p-2">العودة للعربة</a>
+    </div>
+  </header>
+  <main class="container mx-auto px-4 py-8">
+    <h1 class="text-2xl font-extrabold mb-6">الدفع</h1>
+    <form id="checkoutForm" class="bg-white p-6 rounded-xl shadow-sm max-w-md">
+      <label class="block mb-3">الاسم الكامل<input required name="name" class="w-full p-3 border rounded mt-1"></label>
+      <label class="block mb-3">العنوان<input required name="address" class="w-full p-3 border rounded mt-1"></label>
+      <label class="block mb-3">طريقة الدفع<select required name="method" class="w-full p-3 border rounded mt-1"><option>بطاقة ائتمانية</option><option>تحويل بنكي</option></select></label>
+      <div class="mt-4"><button class="bg-amber-500 text-white px-6 py-3 rounded-xl">تأكيد الطلب</button></div>
+    </form>
+    <div id="success" class="hidden mt-6 bg-green-100 p-4 rounded">تم إرسال الطلب بنجاح.</div>
+  </main>
+  <script>
+    document.getElementById('checkoutForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      // هنا نفترض الدفع ناجح
+      localStorage.removeItem('cart');
+      document.getElementById('checkoutForm').style.display='none';
+      document.getElementById('success').classList.remove('hidden');
+    })
+  </script>
+</body>
+</html>

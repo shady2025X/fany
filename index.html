@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متجر نوفا</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Tajawal', sans-serif;
+    }
+    
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    @keyframes slideInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    
+    .animate-slide-right { animation: slideInRight 0.6s ease-out forwards; }
+    .animate-slide-left { animation: slideInLeft 0.6s ease-out forwards; }
+    .animate-slide-up { animation: slideInUp 0.5s ease-out forwards; }
+    .animate-fade { animation: fadeIn 0.8s ease-out forwards; }
+    .animate-pulse-hover:hover { animation: pulse 0.3s ease-in-out; }
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    
+    .shimmer-bg {
+      background: linear-gradient(90deg, #fbbf24 25%, #fcd34d 50%, #fbbf24 75%);
+      background-size: 200% 100%;
+      animation: shimmer 2s infinite;
+    }
+    
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+    
+    .opacity-0 { opacity: 0; }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    
+    .input-focus:focus {
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(251, 191, 36, 0.3);
+    }
+    
+    .category-card {
+      transition: all 0.3s ease;
+    }
+    .category-card:hover {
+      transform: scale(1.05);
+    }
+    
+    .product-card {
+      transition: all 0.3s ease;
+    }
+    .product-card:hover .product-image {
+      transform: scale(1.1);
+    }
+    
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background: #fbbf24;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #fbbf24;
+      border-radius: 4px;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full bg-gray-50">
+  <div id="app" class="h-full w-full overflow-auto"><!-- صفحة تسجيل الدخول -->
+   <div id="auth-page" class="min-h-full w-full bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 flex items-center justify-center p-4">
+    <div class="w-full max-w-5xl flex flex-col lg:flex-row bg-white rounded-3xl shadow-2xl overflow-hidden"><!-- القسم الأيسر - الترحيب -->
+     <div class="lg:w-1/2 bg-gradient-to-br from-amber-400 via-amber-500 to-orange-500 p-8 lg:p-12 flex flex-col justify-center relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-full h-full opacity-10">
+       <div class="absolute top-10 left-10 w-20 h-20 border-4 border-white rounded-full animate-float"></div>
+       <div class="absolute bottom-20 right-10 w-32 h-32 border-4 border-white rounded-full animate-float delay-300"></div>
+       <div class="absolute top-1/2 left-1/4 w-16 h-16 border-4 border-white rounded-full animate-float delay-500"></div>
+      </div>
+      <div class="relative z-10">
+       <div class="opacity-0 animate-slide-right">
+        <div class="flex items-center gap-3 mb-6">
+         <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-lg"><span class="text-3xl">🛍️</span>
+         </div>
+         <h1 id="store-name-display" class="text-3xl lg:text-4xl font-extrabold text-white">متجر نوفا</h1>
+        </div>
+       </div>
+       <h2 id="welcome-text-display" class="opacity-0 animate-slide-right delay-200 text-2xl lg:text-3xl font-bold text-white mb-4">مرحباً بك في عالم التسوق!</h2>
+      <p class="opacity-0 animate-slide-right delay-300 text-white/90 text-lg mb-8 leading-relaxed">اكتشف أفضل المنتجات بأسعار لا تُقاوم. تسوق بثقة واستمتع بتجربة تسوق فريدة.</p>
+       <div class="opacity-0 animate-slide-right delay-400 flex flex-wrap gap-4">
+        <div class="flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-2"><span class="text-xl">🚚</span> <span class="text-white font-medium">توصيل سريع</span>
+        </div>
+        <div class="flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-2"><span class="text-xl">💯</span> <span class="text-white font-medium">ضمان الجودة</span>
+        </div>
+        <div class="flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-2"><span class="text-xl">🔒</span> <span class="text-white font-medium">دفع آمن</span>
+        </div>
+       </div>
+      </div>
+    </div><!-- القسم الأيمن - النموذج -->
+     <div class="lg:w-1/2 p-8 lg:p-12"><!-- تبويبات تسجيل الدخول / إنشاء حساب -->
+      <div class="opacity-0 animate-slide-up flex mb-8 bg-gray-100 rounded-2xl p-1"><button id="login-tab" onclick="switchTab('login')" class="flex-1 py-3 px-6 rounded-xl font-bold transition-all duration-300 bg-amber-500 text-white"> تسجيل الدخول </button> <button id="register-tab" onclick="switchTab('register')" class="flex-1 py-3 px-6 rounded-xl font-bold transition-all duration-300 text-gray-600"> إنشاء حساب </button>
+      </div><!-- نموذج تسجيل الدخول -->
+      <form id="login-form" class="opacity-0 animate-slide-up delay-100" onsubmit="handleLogin(event)">
+       <div class="mb-6"><label class="block text-gray-700 font-bold mb-2">البريد الإلكتروني</label>
+        <div class="relative"><span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400">📧</span> <input type="email" id="login-email" required class="w-full pr-12 pl-4 py-4 bg-gray-50 border-2 border-gray-200 rounded-xl focus:outline-none input-focus transition-all" placeholder="example@email.com">
+        </div>
+       </div>
+       <div class="mb-6"><label class="block text-gray-700 font-bold mb-2">كلمة المرور</label>
+        <div class="relative"><span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400">🔐</span> <input type="password" id="login-password" required class="w-full pr-12 pl-4 py-4 bg-gray-50 border-2 border-gray-200 rounded-xl focus:outline-none input-focus transition-all" placeholder="••••••••">
+        </div>
+       </div>
+       <div class="mb-6"><label class="block text-gray-700 font-bold mb-2">نوع الحساب</label>
+        <div class="grid grid-cols-3 gap-3"><label class="cursor-pointer"> <input type="radio" name="login-role" value="buyer" checked class="hidden peer">
+          <div class="peer-checked:bg-amber-500 peer-checked:text-white peer-checked:border-amber-500 border-2 border-gray-200 rounded-xl p-3 text-center transition-all hover:border-amber-300"><span class="text-2xl block mb-1">🛒</span> <span class="font-medium text-sm">مشتري</span>
+          </div></label> <label class="cursor-pointer"> <input type="radio" name="login-role" value="seller" class="hidden peer">
+          <div class="peer-checked:bg-amber-500 peer-checked:text-white peer-checked:border-amber-500 border-2 border-gray-200 rounded-xl p-3 text-center transition-all hover:border-amber-300"><span class="text-2xl block mb-1">🏪</span> <span class="font-medium text-sm">بائع</span>
+          </div></label> <label class="cursor-pointer"> <input type="radio" name="login-role" value="admin" class="hidden peer">
+          <div class="peer-checked:bg-amber-500 peer-checked:text-white peer-checked:border-amber-500 border-2 border-gray-200 rounded-xl p-3 text-center transition-all hover:border-amber-300"><span class="text-2xl block mb-1">👨‍💼</span> <span class="font-medium text-sm">أدمن</span>
+          </div></label>
+        </div>
+       </div><button type="submit" id="login-btn" class="w-full btn-primary text-white font-bold py-4 rounded-xl text-lg"> دخول </button>
+      </form><!-- نموذج إنشاء حساب -->
+      <form id="register-form" class="hidden" onsubmit="handleRegister(event)">
+       <div class="mb-5"><label class="block text-gray-700 font-bold mb-2">الاسم الكامل</label>
+        <div class="relative"><span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400">👤</span> <input type="text" id="register-name" required class="w-full pr-12 pl-4 py-4 bg-gray-50 border-2 border-gray-200 rounded-xl focus:outline-none input-focus transition-all" placeholder="أدخل اسمك الكامل">
+        </div>
+       </div>
+       <div class="mb-5"><label class="block text-gray-700 font-bold mb-2">البريد الإلكتروني</label>
+        <div class="relative"><span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400">📧</span> <input type="email" id="register-email" required class="w-full pr-12 pl-4 py-4 bg-gray-50 border-2 border-gray-200 rounded-xl focus:outline-none input-focus transition-all" placeholder="example@email.com">
+        </div>
+       </div>
+       <div class="mb-5"><label class="block text-gray-700 font-bold mb-2">كلمة المرور</label>
+        <div class="relative"><span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400">🔐</span> <input type="password" id="register-password" required minlength="6" class="w-full pr-12 pl-4 py-4 bg-gray-50 border-2 border-gray-200 rounded-xl focus:outline-none input-focus transition-all" placeholder="6 أحرف على الأقل">
+        </div>
+       </div>
+       <div class="mb-6"><label class="block text-gray-700 font-bold mb-2">نوع الحساب</label>
+        <div class="grid grid-cols-3 gap-3"><label class="cursor-pointer"> <input type="radio" name="register-role" value="buyer" checked class="hidden peer">
+          <div class="peer-checked:bg-amber-500 peer-checked:text-white peer-checked:border-amber-500 border-2 border-gray-200 rounded-xl p-3 text-center transition-all hover:border-amber-300"><span class="text-2xl block mb-1">🛒</span> <span class="font-medium text-sm">مشتري</span>
+          </div></label> <label class="cursor-pointer"> <input type="radio" name="register-role" value="seller" class="hidden peer">
+          <div class="peer-checked:bg-amber-500 peer-checked:text-white peer-checked:border-amber-500 border-2 border-gray-200 rounded-xl p-3 text-center transition-all hover:border-amber-300"><span class="text-2xl block mb-1">🏪</span> <span class="font-medium text-sm">بائع</span>
+          </div></label> <label class="cursor-pointer"> <input type="radio" name="register-role" value="admin" class="hidden peer">
+          <div class="peer-checked:bg-amber-500 peer-checked:text-white peer-checked:border-amber-500 border-2 border-gray-200 rounded-xl p-3 text-center transition-all hover:border-amber-300"><span class="text-2xl block mb-1">👨‍💼</span> <span class="font-medium text-sm">أدمن</span>
+          </div></label>
+        </div>
+       </div><button type="submit" id="register-btn" class="w-full btn-primary text-white font-bold py-4 rounded-xl text-lg"> إنشاء حساب جديد </button>
+      </form><!-- رسالة الحالة -->
+      <div id="auth-message" class="hidden mt-4 p-4 rounded-xl text-center font-medium"></div>
+     </div>
+    </div>
+   </div><!-- الصفحة الرئيسية للمتجر -->
+   <div id="store-page" class="hidden min-h-full w-full bg-gray-50"><!-- الهيدر -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+     <div class="bg-amber-500 text-white text-center py-2 text-sm font-medium">
+      🎉 خصم 20% على جميع المنتجات - استخدم كود: NOVA20
+     </div>
+     <div class="container mx-auto px-4 py-4">
+      <div class="flex items-center justify-between gap-4"><!-- اللوجو -->
+       <div class="flex items-center gap-2">
+        <div class="w-10 h-10 bg-amber-500 rounded-xl flex items-center justify-center"><span class="text-xl">🛍️</span>
+        </div><span id="header-store-name" class="text-xl font-extrabold text-gray-800">متجر نوفا</span>
+       </div><!-- شريط البحث -->
+       <div class="hidden md:flex flex-1 max-w-xl mx-4">
+        <div class="relative w-full"><input type="text" placeholder="ابحث عن منتجات..." class="w-full py-3 pr-12 pl-4 bg-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"> <button class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-amber-500 transition-colors"> 🔍 </button>
+        </div>
+       </div><!-- أزرار المستخدم -->
+       <div class="flex items-center gap-3">
+        <div id="user-info" class="hidden md:flex items-center gap-2 bg-amber-50 px-4 py-2 rounded-xl"><span id="user-role-icon" class="text-xl">🛒</span> <span id="user-name" class="font-bold text-gray-700">مستخدم</span>
+        </div><button class="relative p-2 hover:bg-gray-100 rounded-xl transition-colors"> <span class="text-2xl">🛒</span> <span class="absolute -top-1 -left-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">3</span> </button> <button onclick="logout()" class="p-2 hover:bg-gray-100 rounded-xl transition-colors" title="تسجيل خروج"> <span class="text-2xl">🚪</span> </button>
+       </div>
+      </div>
+     </div><!-- قائمة التصنيفات -->
+     <nav class="border-t border-gray-100">
+      <div class="container mx-auto px-4">
+      <div class="flex items-center gap-6 py-3 overflow-x-auto"><a href="products.html" class="nav-link whitespace-nowrap font-medium text-gray-600 hover:text-amber-500 transition-colors">جميع المنتجات</a> <a href="products.html?cat=clothes" class="nav-link whitespace-nowrap font-medium text-gray-600 hover:text-amber-500 transition-colors">الملابس</a> <a href="products.html?cat=phones" class="nav-link whitespace-nowrap font-medium text-gray-600 hover:text-amber-500 transition-colors">الهواتف</a> <a href="products.html?cat=electronics" class="nav-link whitespace-nowrap font-medium text-gray-600 hover:text-amber-500 transition-colors">الإلكترونيات</a> <a href="products.html?cat=home" class="nav-link whitespace-nowrap font-medium text-gray-600 hover:text-amber-500 transition-colors">المنزل</a> <a href="products.html?cat=beauty" class="nav-link whitespace-nowrap font-medium text-gray-600 hover:text-amber-500 transition-colors">الجمال</a> <a href="products.html?cat=deals" class="nav-link whitespace-nowrap font-medium text-amber-500 font-bold">🔥 العروض</a>
+       </div>
+      </div>
+     </nav>
+    </header><!-- المحتوى الرئيسي -->
+    <main class="container mx-auto px-4 py-8"><!-- البانر الرئيسي -->
+     <section class="mb-10">
+      <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 rounded-3xl p-8 md:p-12 text-white relative overflow-hidden">
+       <div class="absolute top-0 left-0 w-full h-full opacity-20">
+        <div class="absolute top-10 left-10 w-32 h-32 border-4 border-white rounded-full"></div>
+        <div class="absolute bottom-10 right-20 w-48 h-48 border-4 border-white rounded-full"></div>
+       </div>
+       <div class="relative z-10 max-w-2xl"><span class="inline-block bg-white/20 backdrop-blur-sm px-4 py-1 rounded-full text-sm font-bold mb-4">🔥 عرض خاص</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold mb-4">خصومات تصل إلى 50%</h2>
+        <p class="text-lg mb-6 opacity-90">اكتشف أحدث المنتجات بأفضل الأسعار. عروض حصرية لفترة محدودة!</p><button class="bg-white text-amber-600 font-bold px-8 py-3 rounded-xl hover:shadow-lg transition-all animate-pulse-hover"> تسوق الآن ← </button>
+       </div>
+      </div>
+     </section><!-- التصنيفات -->
+     <section class="mb-10">
+      <h3 class="text-2xl font-extrabold text-gray-800 mb-6">تسوق حسب التصنيف</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+       <div class="category-card bg-white rounded-2xl p-6 text-center cursor-pointer shadow-sm hover:shadow-lg">
+        <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-3"><span class="text-3xl">👕</span>
+        </div><span class="font-bold text-gray-700">الملابس</span>
+       </div>
+       <div class="category-card bg-white rounded-2xl p-6 text-center cursor-pointer shadow-sm hover:shadow-lg">
+        <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-3"><span class="text-3xl">📱</span>
+        </div><span class="font-bold text-gray-700">الهواتف</span>
+       </div>
+       <div class="category-card bg-white rounded-2xl p-6 text-center cursor-pointer shadow-sm hover:shadow-lg">
+        <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-3"><span class="text-3xl">💻</span>
+        </div><span class="font-bold text-gray-700">الإلكترونيات</span>
+       </div>
+       <div class="category-card bg-white rounded-2xl p-6 text-center cursor-pointer shadow-sm hover:shadow-lg">
+        <div class="w-16 h-16 bg-yellow-100 rounded-2xl flex items-center justify-center mx-auto mb-3"><span class="text-3xl">🏠</span>
+        </div><span class="font-bold text-gray-700">المنزل</span>
+       </div>
+       <div class="category-card bg-white rounded-2xl p-6 text-center cursor-pointer shadow-sm hover:shadow-lg">
+        <div class="w-16 h-16 bg-pink-100 rounded-2xl flex items-center justify-center mx-auto mb-3"><span class="text-3xl">💄</span>
+        </div><span class="font-bold text-gray-700">الجمال</span>
+       </div>
+       <div class="category-card bg-white rounded-2xl p-6 text-center cursor-pointer shadow-sm hover:shadow-lg">
+        <div class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center mx-auto mb-3"><span class="text-3xl">⚽</span>
+        </div><span class="font-bold text-gray-700">الرياضة</span>
+       </div>
+      </div>
+    </section><!-- المنتجات المميزة -->
+     <section class="mb-10">
+      <div class="flex items-center justify-between mb-6">
+       <h3 class="text-2xl font-extrabold text-gray-800">منتجات مميزة</h3><a href="#" class="text-amber-500 font-bold hover:underline">عرض الكل ←</a>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6"><!-- منتج 1 -->
+       <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all">
+        <div class="relative overflow-hidden bg-gray-100 aspect-square">
+         <div class="product-image w-full h-full overflow-hidden transition-transform duration-300">
+          <img src="https://source.unsplash.com/800x800/?shirt,clothing" alt="قميص رجالي" class="w-full h-full object-cover">
+         </div><span class="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">-30%</span> <button class="absolute top-3 left-3 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md hover:bg-red-50 transition-colors"> ❤️ </button>
+        </div>
+        <div class="p-4">
+         <h4 class="font-bold text-gray-800 mb-1 truncate">قميص رجالي أنيق</h4>
+         <p class="text-gray-500 text-sm mb-2">ملابس رجالية</p>
+         <div class="flex items-center justify-between">
+          <div><span class="text-amber-500 font-extrabold text-lg">199 ر.س</span> <span class="text-gray-400 text-sm line-through mr-2">285 ر.س</span>
+          </div><button class="w-10 h-10 bg-amber-500 text-white rounded-xl flex items-center justify-center hover:bg-amber-600 transition-colors"> 🛒 </button>
+         </div>
+        </div>
+       </div><!-- منتج 2 -->
+       <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all">
+        <div class="relative overflow-hidden bg-gray-100 aspect-square">
+         <div class="product-image w-full h-full overflow-hidden transition-transform duration-300">
+          <img src="https://source.unsplash.com/800x800/?smartphone,phone" alt="هاتف ذكي" class="w-full h-full object-cover">
+         </div><span class="absolute top-3 right-3 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">جديد</span> <button class="absolute top-3 left-3 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md hover:bg-red-50 transition-colors"> 🤍 </button>
+        </div>
+        <div class="p-4">
+         <h4 class="font-bold text-gray-800 mb-1 truncate">هاتف ذكي حديث</h4>
+         <p class="text-gray-500 text-sm mb-2">هواتف محمولة</p>
+         <div class="flex items-center justify-between">
+          <div><span class="text-amber-500 font-extrabold text-lg">2,499 ر.س</span>
+          </div><button class="w-10 h-10 bg-amber-500 text-white rounded-xl flex items-center justify-center hover:bg-amber-600 transition-colors"> 🛒 </button>
+         </div>
+        </div>
+       </div><!-- منتج 3 -->
+       <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all">
+        <div class="relative overflow-hidden bg-gray-100 aspect-square">
+         <div class="product-image w-full h-full overflow-hidden transition-transform duration-300">
+          <img src="https://source.unsplash.com/800x800/?laptop,computer" alt="لابتوب" class="w-full h-full object-cover">
+         </div><span class="absolute top-3 right-3 bg-amber-500 text-white text-xs font-bold px-2 py-1 rounded-full">الأكثر مبيعاً</span> <button class="absolute top-3 left-3 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md hover:bg-red-50 transition-colors"> 🤍 </button>
+        </div>
+        <div class="p-4">
+         <h4 class="font-bold text-gray-800 mb-1 truncate">لابتوب احترافي</h4>
+         <p class="text-gray-500 text-sm mb-2">إلكترونيات</p>
+         <div class="flex items-center justify-between">
+          <div><span class="text-amber-500 font-extrabold text-lg">4,999 ر.س</span> <span class="text-gray-400 text-sm line-through mr-2">5,999 ر.س</span>
+          </div><button class="w-10 h-10 bg-amber-500 text-white rounded-xl flex items-center justify-center hover:bg-amber-600 transition-colors"> 🛒 </button>
+         </div>
+        </div>
+       </div><!-- منتج 4 -->
+       <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all">
+        <div class="relative overflow-hidden bg-gray-100 aspect-square">
+         <div class="product-image w-full h-full overflow-hidden transition-transform duration-300">
+          <img src="https://source.unsplash.com/800x800/?shoes,sneakers" alt="حذاء رياضي" class="w-full h-full object-cover">
+         </div><span class="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">-25%</span> <button class="absolute top-3 left-3 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md hover:bg-red-50 transition-colors"> ❤️ </button>
+        </div>
+        <div class="p-4">
+         <h4 class="font-bold text-gray-800 mb-1 truncate">حذاء رياضي</h4>
+         <p class="text-gray-500 text-sm mb-2">أحذية رياضية</p>
+         <div class="flex items-center justify-between">
+          <div><span class="text-amber-500 font-extrabold text-lg">349 ر.س</span> <span class="text-gray-400 text-sm line-through mr-2">465 ر.س</span>
+          </div><button class="w-10 h-10 bg-amber-500 text-white rounded-xl flex items-center justify-center hover:bg-amber-600 transition-colors"> 🛒 </button>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- لوحة البائع (تظهر للبائعين فقط) -->
+     <section id="seller-panel" class="hidden mb-10">
+      <div class="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-3xl p-8 text-white">
+       <h3 class="text-2xl font-extrabold mb-6">🏪 لوحة تحكم البائع</h3>
+       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6 text-center"><span class="text-4xl block mb-2">📦</span> <span class="text-3xl font-extrabold block">24</span> <span class="text-sm opacity-80">منتجاتي</span>
+        </div>
+        <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6 text-center"><span class="text-4xl block mb-2">🛍️</span> <span class="text-3xl font-extrabold block">156</span> <span class="text-sm opacity-80">الطلبات</span>
+        </div>
+        <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6 text-center"><span class="text-4xl block mb-2">💰</span> <span class="text-3xl font-extrabold block">12.5K</span> <span class="text-sm opacity-80">الأرباح</span>
+        </div>
+        <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6 text-center"><span class="text-4xl block mb-2">⭐</span> <span class="text-3xl font-extrabold block">4.8</span> <span class="text-sm opacity-80">التقييم</span>
+        </div>
+       </div><button class="mt-6 bg-white text-indigo-600 font-bold px-6 py-3 rounded-xl hover:shadow-lg transition-all"> + إضافة منتج جديد </button>
+      </div>
+     </section><!-- لوحة الأدمن (تظهر للأدمن فقط) -->
+     <section id="admin-panel" class="hidden mb-10">
+      <div class="bg-gradient-to-r from-gray-800 to-gray-900 rounded-3xl p-8 text-white">
+       <h3 class="text-2xl font-extrabold mb-6">👨‍💼 لوحة تحكم المدير</h3>
+       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center"><span class="text-4xl block mb-2">👥</span> <span class="text-3xl font-extrabold block" id="total-users">0</span> <span class="text-sm opacity-80">المستخدمين</span>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center"><span class="text-4xl block mb-2">🏪</span> <span class="text-3xl font-extrabold block" id="total-sellers">0</span> <span class="text-sm opacity-80">البائعين</span>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center"><span class="text-4xl block mb-2">📦</span> <span class="text-3xl font-extrabold block">1,247</span> <span class="text-sm opacity-80">المنتجات</span>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center"><span class="text-4xl block mb-2">💰</span> <span class="text-3xl font-extrabold block">89.3K</span> <span class="text-sm opacity-80">إجمالي المبيعات</span>
+        </div>
+       </div>
+       <div class="mt-6 flex gap-4 flex-wrap"><button class="bg-amber-500 text-white font-bold px-6 py-3 rounded-xl hover:bg-amber-600 transition-all"> إدارة المستخدمين </button> <button class="bg-white/20 text-white font-bold px-6 py-3 rounded-xl hover:bg-white/30 transition-all"> إدارة المنتجات </button> <button class="bg-white/20 text-white font-bold px-6 py-3 rounded-xl hover:bg-white/30 transition-all"> التقارير </button>
+       </div>
+      </div>
+     </section><!-- عروض خاصة -->
+     <section class="mb-10">
+      <div class="grid md:grid-cols-2 gap-6">
+       <div class="bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl p-6 text-white relative overflow-hidden">
+        <div class="relative z-10"><span class="text-5xl mb-4 block">👗</span>
+         <h4 class="text-xl font-extrabold mb-2">أزياء نسائية</h4>
+         <p class="opacity-90 mb-4">خصم يصل إلى 40%</p><button class="bg-white text-purple-600 font-bold px-6 py-2 rounded-lg hover:shadow-lg transition-all"> تسوق الآن </button>
+        </div>
+       </div>
+       <div class="bg-gradient-to-r from-cyan-600 to-blue-600 rounded-2xl p-6 text-white relative overflow-hidden">
+        <div class="relative z-10"><span class="text-5xl mb-4 block">🎧</span>
+         <h4 class="text-xl font-extrabold mb-2">إكسسوارات تقنية</h4>
+         <p class="opacity-90 mb-4">عروض حصرية</p><button class="bg-white text-blue-600 font-bold px-6 py-2 rounded-lg hover:shadow-lg transition-all"> تسوق الآن </button>
+        </div>
+       </div>
+      </div>
+     </section>
+    </main><!-- الفوتر -->
+    <footer class="bg-gray-900 text-white pt-12 pb-6">
+     <div class="container mx-auto px-4">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+       <div>
+        <div class="flex items-center gap-2 mb-4">
+         <div class="w-10 h-10 bg-amber-500 rounded-xl flex items-center justify-center"><span class="text-xl">🛍️</span>
+         </div><span class="text-xl font-extrabold">متجر نوفا</span>
+        </div>
+        <p class="text-gray-400 leading-relaxed">متجرك الإلكتروني الأول للتسوق بثقة وأمان. أفضل المنتجات بأفضل الأسعار.</p>
+       </div>
+       <div>
+        <h5 class="font-bold mb-4">روابط سريعة</h5>
+        <ul class="space-y-2 text-gray-400">
+         <li><a href="#" class="hover:text-amber-500 transition-colors">الصفحة الرئيسية</a></li>
+         <li><a href="#" class="hover:text-amber-500 transition-colors">المنتجات</a></li>
+         <li><a href="#" class="hover:text-amber-500 transition-colors">العروض</a></li>
+         <li><a href="#" class="hover:text-amber-500 transition-colors">تواصل معنا</a></li>
+        </ul>
+       </div>
+       <div>
+        <h5 class="font-bold mb-4">خدمة العملاء</h5>
+        <ul class="space-y-2 text-gray-400">
+         <li><a href="#" class="hover:text-amber-500 transition-colors">الأسئلة الشائعة</a></li>
+         <li><a href="#" class="hover:text-amber-500 transition-colors">سياسة الإرجاع</a></li>
+         <li><a href="#" class="hover:text-amber-500 transition-colors">الشحن والتوصيل</a></li>
+         <li><a href="#" class="hover:text-amber-500 transition-colors">طرق الدفع</a></li>
+        </ul>
+       </div>
+       <div>
+        <h5 class="font-bold mb-4">تواصل معنا</h5>
+        <div class="flex gap-3"><a href="#" class="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center hover:bg-amber-500 transition-colors">📘</a> <a href="#" class="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center hover:bg-amber-500 transition-colors">📷</a> <a href="#" class="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center hover:bg-amber-500 transition-colors">🐦</a> <a href="#" class="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center hover:bg-amber-500 transition-colors">💬</a>
+        </div>
+       </div>
+      </div>
+      <div class="border-t border-gray-800 pt-6 text-center text-gray-500 text-sm">
+       <p>جميع الحقوق محفوظة © 2024 متجر نوفا</p>
+      </div>
+     </div>
+    </footer>
+   </div>
+  </div>
+  <script>
+    // التكوين الافتراضي
+    const defaultConfig = {
+      store_name: 'متجر نوفا',
+      welcome_text: 'مرحباً بك في عالم التسوق!',
+      primary_color: '#f59e0b',
+      background_color: '#f9fafb',
+      text_color: '#1f2937'
+    };
+    
+    let config = { ...defaultConfig };
+    let currentUser = null;
+    let allUsers = [];
+    
+    // معالج البيانات
+    const dataHandler = {
+      onDataChanged(data) {
+        allUsers = data;
+        updateAdminStats();
+      }
+    };
+    
+    // تهيئة SDKs
+    async function initApp() {
+      // تهيئة Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (newConfig) => {
+            config = { ...defaultConfig, ...newConfig };
+            applyConfig();
+          },
+          mapToCapabilities: (cfg) => ({
+            recolorables: [
+              {
+                get: () => cfg.primary_color || defaultConfig.primary_color,
+                set: (v) => { cfg.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); }
+              },
+              {
+                get: () => cfg.background_color || defaultConfig.background_color,
+                set: (v) => { cfg.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
+              },
+              {
+                get: () => cfg.text_color || defaultConfig.text_color,
+                set: (v) => { cfg.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+              }
+            ],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (cfg) => new Map([
+            ['store_name', cfg.store_name || defaultConfig.store_name],
+            ['welcome_text', cfg.welcome_text || defaultConfig.welcome_text]
+          ])
+        });
+      }
+      
+      // تهيئة Data SDK
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error('فشل في تهيئة قاعدة البيانات');
+        }
+      } else {
+        // fallback: no data SDK available — use in-memory list
+        allUsers = allUsers || [];
+        updateAdminStats();
+      }
+
+      applyConfig();
+    }
+    
+    // تطبيق التكوين
+    function applyConfig() {
+      const storeName = config.store_name || defaultConfig.store_name;
+      const welcomeText = config.welcome_text || defaultConfig.welcome_text;
+      
+      document.getElementById('store-name-display').textContent = storeName;
+      document.getElementById('welcome-text-display').textContent = welcomeText;
+      document.getElementById('header-store-name').textContent = storeName;
+    }
+    
+    // تبديل التبويبات
+    function switchTab(tab) {
+      const loginTab = document.getElementById('login-tab');
+      const registerTab = document.getElementById('register-tab');
+      const loginForm = document.getElementById('login-form');
+      const registerForm = document.getElementById('register-form');
+      const authMessage = document.getElementById('auth-message');
+      
+      authMessage.classList.add('hidden');
+      
+      if (tab === 'login') {
+        loginTab.classList.add('bg-amber-500', 'text-white');
+        loginTab.classList.remove('text-gray-600');
+        registerTab.classList.remove('bg-amber-500', 'text-white');
+        registerTab.classList.add('text-gray-600');
+        loginForm.classList.remove('hidden');
+        registerForm.classList.add('hidden');
+      } else {
+        registerTab.classList.add('bg-amber-500', 'text-white');
+        registerTab.classList.remove('text-gray-600');
+        loginTab.classList.remove('bg-amber-500', 'text-white');
+        loginTab.classList.add('text-gray-600');
+        registerForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+      }
+    }
+    
+    // عرض رسالة
+    function showMessage(message, isError = false) {
+      const authMessage = document.getElementById('auth-message');
+      authMessage.textContent = message;
+      authMessage.className = `mt-4 p-4 rounded-xl text-center font-medium ${isError ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}`;
+      authMessage.classList.remove('hidden');
+    }
+    
+    // تسجيل الدخول
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      const role = document.querySelector('input[name="login-role"]:checked').value;
+      
+      const btn = document.getElementById('login-btn');
+      btn.textContent = 'جاري الدخول...';
+      btn.disabled = true;
+      
+      // حساب الأدمن الافتراضي
+      if (email === 'shady2@gmail.com' && role === 'admin' && password === '12345678') {
+        currentUser = {
+          id: 'admin-001',
+          email: 'shady2@gmail.com',
+          name: 'مدير النظام',
+          role: 'admin',
+          createdAt: new Date().toISOString()
+        };
+        showStorePage();
+      } else if (email === 'shady2@gmail.com' && role === 'admin') {
+        showMessage('كلمة السر غير صحيحة', true);
+      } else {
+        // البحث عن المستخدم
+        const user = allUsers.find(u => u.email === email);
+        
+        if (user) {
+          currentUser = user;
+          showStorePage();
+        } else {
+          showMessage('البريد الإلكتروني غير مسجل، يرجى إنشاء حساب جديد', true);
+        }
+      }
+      
+      btn.textContent = 'دخول';
+      btn.disabled = false;
+    }
+    
+    // إنشاء حساب جديد
+    async function handleRegister(e) {
+      e.preventDefault();
+      
+      if (allUsers.length >= 999) {
+        showMessage('تم الوصول إلى الحد الأقصى من المستخدمين', true);
+        return;
+      }
+      
+      const name = document.getElementById('register-name').value;
+      const email = document.getElementById('register-email').value;
+      const role = document.querySelector('input[name="register-role"]:checked').value;
+      
+      const btn = document.getElementById('register-btn');
+      btn.textContent = 'جاري الإنشاء...';
+      btn.disabled = true;
+      
+      // التحقق من عدم وجود المستخدم
+      const existingUser = allUsers.find(u => u.email === email);
+      
+      if (existingUser) {
+        showMessage('البريد الإلكتروني مسجل مسبقاً', true);
+        btn.textContent = 'إنشاء حساب جديد';
+        btn.disabled = false;
+        return;
+      }
+      
+      const newUser = {
+        id: Date.now().toString(),
+        email,
+        name,
+        role,
+        createdAt: new Date().toISOString()
+      };
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.create(newUser);
+        if (result.isOk) {
+          showMessage('تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول');
+          setTimeout(() => switchTab('login'), 1500);
+        } else {
+          showMessage('حدث خطأ أثناء إنشاء الحساب', true);
+        }
+      } else {
+        // fallback: register locally in-memory
+        allUsers.push(newUser);
+        showMessage('تم إنشاء الحساب محلياً! يمكنك الآن تسجيل الدخول');
+        setTimeout(() => switchTab('login'), 1200);
+      }
+      
+      btn.textContent = 'إنشاء حساب جديد';
+      btn.disabled = false;
+    }
+    
+    // عرض صفحة المتجر
+    function showStorePage() {
+      document.getElementById('auth-page').classList.add('hidden');
+      document.getElementById('store-page').classList.remove('hidden');
+      
+      // عرض معلومات المستخدم
+      const userInfo = document.getElementById('user-info');
+      const userName = document.getElementById('user-name');
+      const userRoleIcon = document.getElementById('user-role-icon');
+      
+      userInfo.classList.remove('hidden');
+      userName.textContent = currentUser.name;
+      
+      const roleIcons = { buyer: '🛒', seller: '🏪', admin: '👨‍💼' };
+      userRoleIcon.textContent = roleIcons[currentUser.role] || '👤';
+      
+      // عرض اللوحات حسب نوع الحساب
+      document.getElementById('seller-panel').classList.toggle('hidden', currentUser.role !== 'seller');
+      document.getElementById('admin-panel').classList.toggle('hidden', currentUser.role !== 'admin');
+      
+      updateAdminStats();
+    }
+    
+    // تحديث إحصائيات الأدمن
+    function updateAdminStats() {
+      const totalUsersEl = document.getElementById('total-users');
+      const totalSellersEl = document.getElementById('total-sellers');
+      
+      if (totalUsersEl && totalSellersEl) {
+        totalUsersEl.textContent = allUsers.length;
+        totalSellersEl.textContent = allUsers.filter(u => u.role === 'seller').length;
+      }
+    }
+    
+    // تسجيل الخروج
+    function logout() {
+      currentUser = null;
+      document.getElementById('store-page').classList.add('hidden');
+      document.getElementById('auth-page').classList.remove('hidden');
+      document.getElementById('login-email').value = '';
+      document.getElementById('login-password').value = '';
+    }
+    
+    // تهيئة التطبيق
+    initApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ca635e2d7131ade',t:'MTc3MDUwMjE1NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

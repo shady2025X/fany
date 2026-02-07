@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>المنتجات - متجر نوفا</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>body{font-family:'Tajawal',sans-serif}</style>
+</head>
+<body class="bg-gray-50">
+  <header class="bg-white shadow-sm sticky top-0 z-40">
+    <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2"><div class="w-10 h-10 bg-amber-500 rounded-xl flex items-center justify-center">🛍️</div><span class="font-extrabold text-lg">متجر نوفا</span></a>
+      <a href="cart.html" class="p-2 bg-amber-500 text-white rounded-xl">عربة التسوق</a>
+    </div>
+  </header>
+  <main class="container mx-auto px-4 py-8">
+    <h1 class="text-2xl font-extrabold mb-6">المنتجات</h1>
+    <div id="products" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+  </main>
+  <script>
+    const sampleProducts = [
+      {id:1,name:'قميص رجالي أنيق',price:199,cat:'clothes',image:'https://source.unsplash.com/800x800/?shirt,clothing'},
+      {id:2,name:'هاتف ذكي حديث',price:2499,cat:'phones',image:'https://source.unsplash.com/800x800/?smartphone,phone'},
+      {id:3,name:'لابتوب احترافي',price:4999,cat:'electronics',image:'https://source.unsplash.com/800x800/?laptop,computer'},
+      {id:4,name:'حذاء رياضي',price:349,cat:'sports',image:'https://source.unsplash.com/800x800/?shoes,sneakers'}
+    ];
+
+    function getQueryParam(name){const url=new URL(location.href);return url.searchParams.get(name)}
+    const cat = getQueryParam('cat');
+    const list = cat ? sampleProducts.filter(p=>p.cat===cat) : sampleProducts;
+
+    const container = document.getElementById('products');
+    list.forEach(p=>{
+      const el = document.createElement('a');
+      el.href = `product.html?id=${p.id}`;
+      el.className = 'bg-white rounded-2xl p-0 text-center shadow-sm hover:shadow-lg block overflow-hidden';
+      el.innerHTML = `<div class="w-full h-48 overflow-hidden"><img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover"></div><div class="p-4"><div class="font-bold">${p.name}</div><div class="text-amber-500 font-extrabold mt-2">${p.price} ر.س</div></div>`;
+      container.appendChild(el);
+    });
+  </script>
+</body>
+</html>
